@@ -1,20 +1,16 @@
-#include "Student.h"
-#include "Algorithms.h"
+
+
+#include "StudentManager.h"
+#include "MainScreen.h"
 
 int main()
 {
 
-    vector<Student> students = {Student(101, "Ahmed", 95),
-                                Student(102, "Omar", 85),
-                                Student(103, "Ali", 99)};
+    StudentManager manager;
+    manager.AddStudent(Student(101, "Ahmed", 95));
+    manager.AddStudent(Student(102, "Omar", 85));
+    manager.AddStudent(Student(103, "Ali", 99));
 
-    int index = Algorithms::LinearSearchByID(students, 101);
-
-    if (index != 1)
-        students[index].Display();
-
-    else
-        cout << "not found\n";
-
+    MainScreen::ShowMainScreen(manager);
     return 0;
 };

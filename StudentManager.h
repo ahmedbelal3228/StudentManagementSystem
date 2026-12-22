@@ -20,7 +20,17 @@ public:
         if (Algorithms::LinearSearchByID(_Students, student.GetID()) != -1)
             return false;
 
-        _Students.push_back(student);
+        auto it = _Students.begin();
+
+        // Find the correct insertion position.
+        while (it != _Students.end() &&
+               it->GetID() < student.GetID())
+        {
+            ++it;
+        }
+
+        _Students.insert(it, student);
+
         return true;
     }
 
@@ -88,6 +98,43 @@ public:
         for (int index : indices)
         {
             _Students[index].Display();
+        }
+    }
+
+    // ____________________________________________
+    void SearchByID(int id)
+    {
+        int index = Algorithms::BinarySearchByID(_Students, id, 0, _Students.size() - 1);
+
+        if (index == -1)
+            cout << "Not Found!";
+
+        else
+            _Students[index].Display();
+    }
+
+    // ____________________________________________
+    void DisplaySortedStudentsByGrade()
+    {
+        vector<Student> students = _Students;
+        Algorithms::MergeSort(students, 0, students.size() - 1);
+
+        for (Student &st : students)
+        {
+            st.Display();
+        }
+    }
+
+    // ____________________________________________
+    void DisplayTop10Students()
+    {
+        vector<Student> students = _Students;
+
+        Algorithms::MergeSort(students, 0, students.size() - 1);
+
+        for (int i = 0; i < 10 && i < students.size(); ++i)
+        {
+            students[i].Display();
         }
     }
 };
